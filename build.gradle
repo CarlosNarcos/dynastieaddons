@@ -16,6 +16,10 @@ neoForge {
     version = project.neo_version
 }
 
+dependencies {
+    compileOnly files('libs/dynastie-0.24.1-alpha.jar')
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
