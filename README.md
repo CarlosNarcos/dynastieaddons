@@ -1,6 +1,6 @@
 # Dynastie Addons
 
-Addon indépendant pour Dynastie : affiche la bordure constructible de la colonie en vue RTS, avec un mur vertical translucide et des poteaux dans un style citybuilder.
+Addon indépendant pour Dynastie : affiche la bordure constructible de la colonie en vue RTS avec de fines lignes verticales inspirées des chunk borders de Minecraft.
 
 ## Prérequis
 
