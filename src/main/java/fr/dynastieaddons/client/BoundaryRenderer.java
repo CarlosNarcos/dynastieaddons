@@ -94,20 +94,14 @@ public final class BoundaryRenderer {
         Vec3 cam = event.getLevelRenderState().cameraRenderState.pos;
         PoseStack ps = event.getPoseStack();
         var collecteur = event.getSubmitNodeCollector();
-        int index = 0;
         for (BlockPos p : limites) {
             ps.pushPose();
             ps.translate(p.getX() - cam.x, p.getY() - cam.y, p.getZ() - cam.z);
-            VoxelShape sol = Shapes.create(new AABB(0, 0, 0, 1, 0.15, 1));
-            collecteur.submitShapeOutline(ps, sol, RenderTypes.lines(), 0xFFFFE066, 2.0F, false);
-            VoxelShape mur = Shapes.create(new AABB(0, 0, 0, 1, 2, 1));
-            collecteur.submitShapeOutline(ps, mur, RenderTypes.lines(), 0x80FFE066, 2.0F, false);
-            if (index % 8 == 0) {
-                VoxelShape poteau = Shapes.create(new AABB(0, 0, 0, 1, 3, 1));
-                collecteur.submitShapeOutline(ps, poteau, RenderTypes.lines(), 0xFFFFE066, 3.0F, false);
-            }
+            VoxelShape sol = Shapes.create(new AABB(0, 0, 0, 1, 0.05, 1));
+            collecteur.submitShapeOutline(ps, sol, RenderTypes.lines(), 0xFF55FF55, 1.5F, false);
+            VoxelShape ligne = Shapes.create(new AABB(0.45, 0, 0.45, 0.55, 3, 0.55));
+            collecteur.submitShapeOutline(ps, ligne, RenderTypes.lines(), 0xFF55FF55, 2.0F, false);
             ps.popPose();
-            index++;
         }
     }
 
