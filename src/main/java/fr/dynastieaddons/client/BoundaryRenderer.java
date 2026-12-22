@@ -1,6 +1,7 @@
 package fr.dynastieaddons.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import fr.dynastieaddons.DynastieAddons;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -19,11 +20,15 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 
 import java.lang.reflect.Field;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 
 @EventBusSubscriber(modid = DynastieAddons.MODID, value = Dist.CLIENT)
 public final class BoundaryRenderer {
+    private static final float HAUTEUR = 12.0F;
+    private static final int COULEUR_LIGNE = 0xFF55FF55;
     private static Set<BlockPos> limites = Set.of();
     private static boolean erreurSignalee;
 
@@ -94,15 +99,47 @@ public final class BoundaryRenderer {
         Vec3 cam = event.getLevelRenderState().cameraRenderState.pos;
         PoseStack ps = event.getPoseStack();
         var collecteur = event.getSubmitNodeCollector();
-        for (BlockPos p : limites) {
+        List<BlockPos> points = new ArrayList<>(limites);
+        ps.pushPose();
+        ps.translate(-cam.x, -cam.y, -cam.z);
+        int alpha = 0x30 + (int) (16 * (0.5 + 0.5 * Math.sin(System.currentTimeMillis() / 400.0)));
+        int couleurMur = (alpha << 24) | 0x55FF55;
+        if (points.size() > 1) {
+            collecteur.submitCustomGeometry(ps, RenderTypes.debugQuads(), (pose, buffer) -> {
+                for (int i = 0; i < points.size(); i++) {
+                    BlockPos a = points.get(i);
+                    BlockPos b = points.get((i + 1) % points.size());
+                    if (a.distSqr(b) > 16) {
+                        continue;
+                    }
+                    quad(pose, buffer, a, b, 0.0F, HAUTEUR, couleurMur);
+                    quad(pose, buffer, b, a, 0.0F, HAUTEUR, couleurMur);
+                    quad(pose, buffer, a, b, HAUTEUR, HAUTEUR + 0.25F, COULEUR_LIGNE);
+                    quad(pose, buffer, b, a, HAUTEUR, HAUTEUR + 0.25F, COULEUR_LIGNE);
+                }
+            });
+        }
+        ps.popPose();
+        int index = 0;
+        for (BlockPos p : points) {
             ps.pushPose();
             ps.translate(p.getX() - cam.x, p.getY() - cam.y, p.getZ() - cam.z);
             VoxelShape sol = Shapes.create(new AABB(0, 0, 0, 1, 0.05, 1));
-            collecteur.submitShapeOutline(ps, sol, RenderTypes.lines(), 0xFF55FF55, 1.5F, false);
-            VoxelShape ligne = Shapes.create(new AABB(0.45, 0, 0.45, 0.55, 3, 0.55));
-            collecteur.submitShapeOutline(ps, ligne, RenderTypes.lines(), 0xFF55FF55, 2.0F, false);
+            collecteur.submitShapeOutline(ps, sol, RenderTypes.lines(), COULEUR_LIGNE, 1.5F, false);
+            if (index % 4 == 0) {
+                VoxelShape ligne = Shapes.create(new AABB(0.45, 0, 0.45, 0.55, HAUTEUR + 1.0F, 0.55));
+                collecteur.submitShapeOutline(ps, ligne, RenderTypes.lines(), COULEUR_LIGNE, 2.0F, false);
+            }
             ps.popPose();
+            index++;
         }
+    }
+
+    private static void quad(PoseStack.Pose pose, VertexConsumer buffer, BlockPos a, BlockPos b, float y0, float y1, int couleur) {
+        buffer.addVertex(pose, a.getX(), a.getY() + y0, a.getZ()).setColor(couleur);
+        buffer.addVertex(pose, b.getX(), b.getY() + y0, b.getZ()).setColor(couleur);
+        buffer.addVertex(pose, b.getX(), b.getY() + y1, b.getZ()).setColor(couleur);
+        buffer.addVertex(pose, a.getX(), a.getY() + y1, a.getZ()).setColor(couleur);
     }
 
     @SubscribeEvent
