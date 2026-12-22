@@ -14,9 +14,9 @@ Addon indépendant pour Dynastie. Il ajoute :
 - Java 25
 - Dynastie installé
 
-Le projet utilise le jar Dynastie pour compiler contre ses classes. Place le fichier
-`dynastie-0.24.1-alpha.jar` dans `libs/` sur ta machine. Ce jar de dépendance n’est pas inclus
-dans le dépôt public de l’addon.
+Le projet inclut `libs/dynastie-0.24.1-alpha.jar` pour compiler contre les classes de Dynastie.
+Ce jar sert uniquement de dépendance de compilation : il n’est pas embarqué dans le jar de
+l’addon, et Dynastie doit rester installé séparément en jeu.
 
 ## Builder le jar
 
