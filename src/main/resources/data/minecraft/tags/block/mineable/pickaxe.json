@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "dynastieaddons:pierre_grise_brute",
+    "dynastieaddons:dalle_pierre_grise",
+    "dynastieaddons:escaliers_pierre_grise",
+    "dynastieaddons:pierre_rouge_brute",
+    "dynastieaddons:dalle_pierre_rouge",
+    "dynastieaddons:escaliers_pierre_rouge"
+  ]
+}

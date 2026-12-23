@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "dynastieaddons:block/dalle_pierre_grise"
+    },
+    "type=top": {
+      "model": "dynastieaddons:block/dalle_pierre_grise_haut"
+    },
+    "type=double": {
+      "model": "dynastieaddons:block/dalle_pierre_grise_double"
+    }
+  }
+}

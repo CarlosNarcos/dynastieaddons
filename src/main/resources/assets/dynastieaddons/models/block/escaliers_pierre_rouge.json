@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "dynastieaddons:block/pierre_rouge_brute",
+    "top": "dynastieaddons:block/pierre_rouge_brute",
+    "side": "dynastieaddons:block/pierre_rouge_brute"
+  }
+}
