@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dynastieaddons:escaliers_pierre_rouge"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "dynastieaddons:blocks/escaliers_pierre_rouge"
+}

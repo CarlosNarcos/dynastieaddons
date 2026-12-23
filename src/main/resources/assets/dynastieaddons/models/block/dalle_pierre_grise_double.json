@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "dynastieaddons:block/pierre_grise_brute",
+    "side": "dynastieaddons:block/pierre_grise_brute"
+  }
+}
